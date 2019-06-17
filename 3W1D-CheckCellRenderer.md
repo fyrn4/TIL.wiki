@@ -14,6 +14,19 @@
   - 주의 - Column.editable이 true(기본값)이면 다른 편집기와 마찬가지로 직접 값을 입력할 수도 있습니다.
   - 마우스 클릭이나 space 키 입력만으로 충분하다면 Column.editable을 false로 지정하는 것이 좋습니다.
 
+
+
+- **속성**
+  - falseValues - false로 판단되는 값들을 콤마로 분리하여 지정합니다.
+이 속성이나 trueValues에 지정되지 않은 값일 경우 false로 생각될 수 있으면 false로 판단합니다.
+
+  - trueValues - true로 판단되는 값들을 콤마로 분리하여 지정합니다.
+이 속성이나 trueValues에 지정되지 않은 값일 경우 true 생각될 수 있으면 true로 판단합니다.
+
+  - labelPosition - Check마크와 텍스트를 같이 표시할 경우 텍스트의 위치를 지정합니다.
+“left”, “right”, “top”, “bottom” 중 하나로 지정할 수 있습니다. 기본값은 텍스트를 표시하지 않는 “hidden” 입니다.
+
+  - labelGap - 텍스트 레이블이 표시되는 경우 체크 마크와 텍스트 사이의 간격을 지정합니다. 기본값은 4 pixel 입니다.
 ```js
 {
     ...
