@@ -14,3 +14,19 @@
   - 주의 - Column.editable이 true(기본값)이면 다른 편집기와 마찬가지로 직접 값을 입력할 수도 있습니다.
   - 마우스 클릭이나 space 키 입력만으로 충분하다면 Column.editable을 false로 지정하는 것이 좋습니다.
 
+```js
+{
+    ...
+    renderer: {
+        type: "check",
+        editable: true,
+        startEditOnClick: true,
+        trueValues: "True",
+        falseValues: "False",
+        labelPosition: "right"
+    },
+    ...
+}
+
+```
+
