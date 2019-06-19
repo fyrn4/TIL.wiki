@@ -22,7 +22,7 @@ function setupGridJs(id, width, height) {
 	setColumns(gridView); // 컬럼선언 -> gridView.setColumns(columns);
 	setOption(gridView); // 그리드 기타 설정해줄것들 선언,
 	
-	loadData(dataProvider); // ajax로 success return 값으로 Json데이터 받아와서  dataProvider.fillJsonData(data); (영역 채워서)
+	loadData(dataProvider); // ajax로 success data값으로 Json데이터 받아와서  dataProvider.fillJsonData(data); (영역 채워서)
 };
 	
 function setFields(provider) {
