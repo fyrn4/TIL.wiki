@@ -93,4 +93,31 @@ function loadData(provider){
 	});
 }
 ```
+```sql
+-- mybatis
+SELECT
+    	A2.DEPT_NAME,
+    	A1.USER_NAME,
+    	A4.SALARY AS LAST_MONTH,
+    	A3.SALARY AS THIS_MONTH
+FROM
+    	E00_USER  A1
+        INNER JOIN E00_DEPT  A2 ON ( A1.DEPT_CODE = A2.DEPT_CODE )
+        LEFT OUTER JOIN USER_SALARY  A3 ON ( A1.USER_CODE = A3.USER_CODE 
+                                        AND A3.YYYYMM = #{SEARCH_MONTH} )
+        LEFT OUTER JOIN USER_SALARY  A4 ON ( A1.USER_CODE = A4.USER_CODE 
+                                        AND A4.YYYYMM = TO_CHAR(ADD_MONTHS(TO_DATE(#{SEARCH_MONTH}, 'YYYYMM'), -1),                                     'YYYYMM'))
+WHERE
+        SUBSTR(A1.JOIN_DATE, 1, 6) <![CDATA[<=]]> #{SEARCH_MONTH}
+    	AND
+    	CASE
+           WHEN NVL(SUBSTR(A1.RETIRE_DATE, 1, 6), '999999') <![CDATA[>=]]> #{SEARCH_MONTH} THEN 'Y'
+           WHEN A1.RETIRE_DATE IS NULL THEN 'Y'
+           ELSE 'N'
+        END = 'Y'
+        AND A2.DEPT_NAME LIKE '%'||#{DEPT_NAME}||'%'
+        AND A1.USER_NAME LIKE '%'||#{USER_NAME}||'%'
+ORDER BY  A2.SORT_SEQ,
+    	  A1.JOIN_DATE
+```
 
