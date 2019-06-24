@@ -106,7 +106,7 @@ FROM
         LEFT OUTER JOIN USER_SALARY  A3 ON ( A1.USER_CODE = A3.USER_CODE 
                                         AND A3.YYYYMM = #{SEARCH_MONTH} )
         LEFT OUTER JOIN USER_SALARY  A4 ON ( A1.USER_CODE = A4.USER_CODE 
-                                        AND A4.YYYYMM = TO_CHAR(ADD_MONTHS(TO_DATE(#{SEARCH_MONTH}, 'YYYYMM'), -1),                                     'YYYYMM'))
+                                        AND A4.YYYYMM = TO_CHAR(ADD_MONTHS(TO_DATE(#{SEARCH_MONTH}, 'YYYYMM'), -1),'YYYYMM'))
 WHERE
         SUBSTR(A1.JOIN_DATE, 1, 6) <![CDATA[<=]]> #{SEARCH_MONTH}
     	AND
