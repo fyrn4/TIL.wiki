@@ -40,6 +40,30 @@
     Level 1 - Group by 수행 시 생성되는 표준 집계.
     Level 2 - DEPT_NAME별 모든 EMP_NAME의 소계.
     Level 3 - 총합계를 나타내는 마지막 1행.
+
+    -- 
+    Rollup(A,B)
+    A별 B별 합계
+    A별 합계
+    총합계
+
+    Group by A Rollup(B)
+    A별 B별 합계
+    A별 합계
+
+    Group by Rollup(A), B = Group by B Rollup(A)
+    B별 A별 합계
+    B별 합계
+
+    Rollup(A,(B,C))
+    A별 (B,C)의 합계
+    A별 합계
+    총합계
+
+    Group by Rollup(A), Rollup(B)
+    A별 B별 합계
+    B별 A별 합계
+    총합계
     ```
 
 - - - 
@@ -90,6 +114,13 @@
                        홍길순             1246300
                        홍길영             1283689       > Level 3
                                       　 13871287       > Level 4
+    --
+    CUBE(A,B)
+    A별  B별 합계
+    A별 합계
+    B별 합계
+    총합계
+
     ```
 
 - - - 
@@ -128,6 +159,10 @@
                           홍길동            1210000
                           홍길순            1246300
                           홍길영            1283689
+    --
+    GROUPING SETS(A,B)
+    A별 합계
+    B별 합계
     ```
 - - - 
  
