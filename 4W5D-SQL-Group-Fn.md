@@ -96,6 +96,7 @@
 
 ### 3. GROUPING SETS
 - 표시된 인수들에 대한 개별 집계를 구할 수 있으며, ROLLUP인수의 계층구조와 달리 평등한 관계라 순서에 상관없이 동일한결과가 나온다.
+- 마찬가지로 인수 순서가 바뀌어도 출력 결과는 같다.
   - ```sql 
     -- GROUPING SETS 예제 쿼리
     SELECT A2.DEPT_NAME 
@@ -104,7 +105,7 @@
       FROM TA_EMP A1 INNER JOIN TA_DEPT A2 ON A1.DEPT_CODE = A2.DEPT_CODE
                      INNER JOIN TA_SALARY A3 ON A3.EMP_CODE = A1.EMP_CODE   
      WHERE A3.YYYYMM = '201803'
-     GROUP BY GROUPING SETS(DEPT_NAME, EMP_NAME) -- GROUPING SETS((EMP_NAME,DEPT_NAME),DEPT_NAME,())
+     GROUP BY GROUPING SETS(DEPT_NAME, EMP_NAME) -- GROUPING SETS( EMP_NAME,() ), DEPT_NAME
      ORDER BY A2.DEPT_NAME,
               A1.EMP_NAME;
 
